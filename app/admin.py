@@ -3,8 +3,7 @@ from unicodedata import category
 
 from  .models import Category,News
 # Register your models here.
-admin.site.register(Category)
-admin.site.register(News)
+
 
 
 @admin.register(News)
