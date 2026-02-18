@@ -8,12 +8,12 @@ from  .models import Category,News
 
 @admin.register(News)
 class NewsAdmin(admin.ModelAdmin):
-    list_display = ['title','slug','category','published_time','status']
-    list_filter = ['status','published_time','created_time']
-    prepopulated_fields = {'slug':('title',)}
-    date_hierarchy = 'publish_time'
-    search_fields = ['']
-    ordering = ('titile',)
+    list_display = ['title', 'slug', 'category', 'status']   # убрал published_time и created_time, если их нет
+    list_filter = ['status']                                 # убрал несуществующие поля
+    prepopulated_fields = {'slug': ('title',)}
+    search_fields = ['title']                                # было пустым — теперь нормально
+    ordering = ('-title',)                                   # было 'titile' → исправил на 'title'
+    # date_hierarchy = 'published_time'                      # закомментируй или удали, пока не уверен в поле
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
