@@ -29,4 +29,24 @@ def home_page(request):
     context = {
         'news_list': news_list,
     }
-    return render(request, 'news/index.html', context)
+    return render(request, 'news/home.html', context)
+
+
+
+def uzb_page(request):
+    news_list = News.objects.filter(status='PB').order_by('-publish_time')
+
+    context = {
+        'news_list': news_list,
+    }
+    return render(request, 'news/home.html', context)
+
+
+
+def uzb_page(request):
+    news_list = News.objects.filter(status='PB').order_by('-publish_time')
+
+    context = {
+        'news_list': news_list,
+    }
+    return render(request, 'news/uzb.html', context)
